@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spoon Clan · Your family’s cookbook</title>
+<meta name="description" content="Spoon Clan collects your family’s recipes, stories and voices in one private place, then turns them into a printed cookbook. Private to your family, stored in the EU.">
+<meta property="og:title" content="Spoon Clan · Your family’s cookbook">
+<meta property="og:description" content="Collect your family’s recipes, stories and voices in one private place, then print them as a book.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spoonclan.app/">
+<meta name="theme-color" content="#FFF9EF">
+<link rel="icon" href="favicon.png">
+<link rel="canonical" href="https://spoonclan.app/">
+<style>
+/* VOICE warm, plain and trustworthy: written for grandparents as much as for their grandchildren
+   IDEA  the family cookbook itself: chapters, a contents list, and the small print at the back
+   PICTURE the real app on a phone, held on a butter-yellow card
+   COLOUR and TYPE Spoon Clan brand kit v1: cream, wine, butter, rose; Libre Baskerville + DM Sans, self-hosted (no third-party requests)
+   LAYOUT one column for reading; hero splits into words + phone on wide screens; legal sections read like a book's back pages */
+@font-face{font-family:"DM Sans";src:url(fonts/DM-Sans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/DM-Sans-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/DM-Sans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Libre Baskerville";src:url(fonts/Libre-Baskerville-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Baskerville";src:url(fonts/Libre-Baskerville-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Libre Baskerville";src:url(fonts/Libre-Baskerville-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{color-scheme:light;--bg:#FFF9EF;--ink:#2B211D;--muted:#6C5B54;--wine:#6A1F3A;--wine2:#54162D;--butter:#FAEDC5;--yellow:#D9B552;--rose:#FBE1D5;--blush:#F0A599;--peach:#FBD7BF;--card:#FFFFFF;--line:#DCCDBB}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;line-height:1.15;text-wrap:balance;margin:0;color:var(--ink)}
+a{color:var(--wine);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.read{max-width:760px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(255,249,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo svg{height:40px;width:auto;fill:var(--wine)}
+.logo b{font-family:"Libre Baskerville",Georgia,serif;font-size:22px;white-space:nowrap}
+.nav{margin-left:auto;display:flex;gap:2px;flex-wrap:nowrap;justify-content:flex-end}
+.nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600}
+.nav a:hover{background:var(--butter)}
+@media(max-width:820px){.nav .opt{display:none}}
+@media(max-width:400px){.logo svg{height:34px}.logo b{font-size:20px}.nav a{padding:8px 7px;font-size:14px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Spoon Clan, back to top">
+    <svg viewBox="0 0 457 391" aria-hidden="true"><path d="M 127,286 L 127,313 L 128,314 L 129,314 L 131,316 L 132,316 L 134,318 L 135,318 L 137,320 L 138,320 L 140,322 L 141,322 L 144,325 L 145,325 L 147,327 L 148,327 L 150,329 L 151,329 L 154,332 L 155,332 L 157,334 L 158,334 L 161,337 L 162,337 L 165,340 L 166,340 L 168,342 L 169,342 L 172,345 L 173,345 L 176,348 L 177,348 L 180,351 L 181,351 L 184,354 L 185,354 L 187,356 L 188,356 L 192,360 L 193,360 L 196,363 L 197,363 L 200,366 L 201,366 L 205,370 L 206,370 L 209,373 L 210,373 L 214,377 L 215,377 L 220,382 L 221,382 L 226,387 L 227,387 L 228,388 L 229,388 L 234,383 L 235,383 L 240,378 L 241,378 L 245,374 L 246,374 L 250,370 L 251,370 L 254,367 L 255,367 L 259,363 L 260,363 L 263,360 L 264,360 L 267,357 L 268,357 L 271,354 L 272,354 L 275,351 L 276,351 L 279,348 L 280,348 L 282,346 L 283,346 L 286,343 L 287,343 L 289,341 L 290,341 L 293,338 L 294,338 L 296,336 L 297,336 L 299,334 L 300,334 L 303,331 L 304,331 L 306,329 L 307,329 L 310,326 L 311,326 L 313,324 L 314,324 L 316,322 L 317,322 L 319,320 L 320,320 L 322,318 L 323,318 L 325,316 L 326,316 L 328,314 L 329,314 L 330,313 L 330,286 L 329,286 L 327,288 L 326,288 L 324,290 L 323,290 L 322,291 L 321,291 L 319,293 L 318,293 L 316,295 L 315,295 L 313,297 L 312,297 L 310,299 L 309,299 L 307,301 L 306,301 L 304,303 L 303,303 L 300,306 L 299,306 L 297,308 L 296,308 L 294,310 L 293,310 L 291,312 L 290,312 L 287,315 L 286,315 L 284,317 L 283,317 L 281,319 L 280,319 L 277,322 L 276,322 L 274,324 L 273,324 L 270,327 L 269,327 L 267,329 L 266,329 L 263,332 L 262,332 L 259,335 L 258,335 L 255,338 L 254,338 L 251,341 L 250,341 L 248,343 L 247,343 L 244,346 L 243,346 L 240,349 L 239,349 L 235,353 L 234,353 L 232,355 L 231,355 L 229,357 L 227,357 L 225,355 L 224,355 L 220,351 L 219,351 L 216,348 L 215,348 L 212,345 L 211,345 L 208,342 L 207,342 L 204,339 L 203,339 L 200,336 L 199,336 L 197,334 L 196,334 L 194,332 L 193,332 L 190,329 L 189,329 L 186,326 L 185,326 L 183,324 L 182,324 L 179,321 L 178,321 L 176,319 L 175,319 L 172,316 L 171,316 L 168,313 L 167,313 L 165,311 L 164,311 L 162,309 L 161,309 L 158,306 L 157,306 L 155,304 L 154,304 L 152,302 L 151,302 L 149,300 L 148,300 L 146,298 L 145,298 L 143,296 L 142,296 L 140,294 L 139,294 L 137,292 L 136,292 L 134,290 L 133,290 L 131,288 L 130,288 Z M 229,188 L 227,188 L 222,193 L 222,194 L 218,198 L 218,199 L 215,202 L 215,203 L 213,205 L 213,206 L 212,207 L 212,208 L 211,209 L 211,210 L 209,212 L 209,213 L 207,216 L 207,218 L 205,221 L 205,223 L 204,224 L 204,226 L 203,227 L 203,230 L 202,231 L 202,235 L 201,236 L 201,253 L 202,254 L 202,258 L 203,259 L 203,262 L 204,263 L 204,265 L 205,266 L 205,268 L 206,269 L 206,270 L 207,271 L 207,272 L 208,273 L 208,274 L 209,275 L 209,276 L 210,277 L 210,278 L 211,279 L 211,280 L 213,282 L 213,283 L 215,285 L 215,286 L 220,291 L 220,292 L 227,299 L 228,299 L 229,298 L 230,298 L 236,292 L 236,291 L 241,286 L 241,285 L 243,283 L 243,282 L 245,280 L 245,279 L 246,278 L 246,277 L 248,275 L 248,273 L 249,272 L 249,271 L 251,268 L 251,266 L 252,265 L 252,263 L 253,262 L 253,259 L 254,258 L 254,253 L 255,252 L 255,236 L 254,235 L 254,231 L 253,230 L 253,227 L 252,226 L 252,223 L 250,220 L 250,218 L 249,217 L 249,216 L 248,215 L 248,214 L 247,213 L 247,212 L 246,211 L 246,210 L 244,208 L 244,207 L 243,206 L 243,205 L 241,203 L 241,202 L 238,199 L 238,198 L 233,193 L 233,192 Z M 211,5 L 204,12 L 204,13 L 203,14 L 203,15 L 202,16 L 202,17 L 200,20 L 200,24 L 199,25 L 199,29 L 200,30 L 200,34 L 201,35 L 201,36 L 203,39 L 203,41 L 202,42 L 202,43 L 200,45 L 200,46 L 198,48 L 198,49 L 196,51 L 196,52 L 194,54 L 194,55 L 192,57 L 192,58 L 190,60 L 190,61 L 188,63 L 188,64 L 186,66 L 186,67 L 184,69 L 184,70 L 182,72 L 182,73 L 181,74 L 181,75 L 179,77 L 179,78 L 177,80 L 177,81 L 175,83 L 175,84 L 174,85 L 174,86 L 172,88 L 172,89 L 170,91 L 170,92 L 168,94 L 168,95 L 166,97 L 166,98 L 164,100 L 164,101 L 163,102 L 163,103 L 161,105 L 161,106 L 159,108 L 159,109 L 157,111 L 157,112 L 156,113 L 156,114 L 154,116 L 154,117 L 152,119 L 152,120 L 150,122 L 150,123 L 149,124 L 149,125 L 147,127 L 147,128 L 145,130 L 145,131 L 144,132 L 144,133 L 142,135 L 142,136 L 140,138 L 140,139 L 139,140 L 139,141 L 137,143 L 137,144 L 135,146 L 135,147 L 134,148 L 134,149 L 132,151 L 132,152 L 131,153 L 131,154 L 129,156 L 129,157 L 127,159 L 127,160 L 126,161 L 126,162 L 124,164 L 124,165 L 123,166 L 123,167 L 121,169 L 121,170 L 119,172 L 119,173 L 118,174 L 118,175 L 116,177 L 116,178 L 115,179 L 115,180 L 113,182 L 113,183 L 112,184 L 112,185 L 110,187 L 110,188 L 109,189 L 109,190 L 107,192 L 107,193 L 105,195 L 105,196 L 104,197 L 104,198 L 102,200 L 102,201 L 101,202 L 101,203 L 99,205 L 99,206 L 98,207 L 98,208 L 96,210 L 96,211 L 95,212 L 95,213 L 93,215 L 93,216 L 92,217 L 92,218 L 90,220 L 90,221 L 89,222 L 89,223 L 87,225 L 87,226 L 85,228 L 85,229 L 84,230 L 84,231 L 82,233 L 82,234 L 81,235 L 81,236 L 79,238 L 79,239 L 78,240 L 78,241 L 76,243 L 76,244 L 75,245 L 75,246 L 73,248 L 73,249 L 72,250 L 72,251 L 70,253 L 70,254 L 69,255 L 69,256 L 67,258 L 66,258 L 63,260 L 61,260 L 58,262 L 56,262 L 53,264 L 51,264 L 50,265 L 49,265 L 48,266 L 47,266 L 45,268 L 44,268 L 43,269 L 42,269 L 39,272 L 38,272 L 34,276 L 33,276 L 23,286 L 23,287 L 19,291 L 19,292 L 17,294 L 17,295 L 15,297 L 15,298 L 13,300 L 13,301 L 12,302 L 12,303 L 11,304 L 11,305 L 9,307 L 9,308 L 8,309 L 8,311 L 7,312 L 7,313 L 5,316 L 5,318 L 4,319 L 4,321 L 3,322 L 3,324 L 2,325 L 2,328 L 1,329 L 1,333 L 0,334 L 0,352 L 1,353 L 1,357 L 2,358 L 2,361 L 4,364 L 4,366 L 5,367 L 5,368 L 6,369 L 6,370 L 8,372 L 8,373 L 11,376 L 11,377 L 14,380 L 15,380 L 19,384 L 20,384 L 21,385 L 22,385 L 23,386 L 24,386 L 27,388 L 29,388 L 30,389 L 35,389 L 36,390 L 46,390 L 47,389 L 50,389 L 51,388 L 54,388 L 57,386 L 59,386 L 60,385 L 61,385 L 62,384 L 63,384 L 64,383 L 65,383 L 67,381 L 68,381 L 71,378 L 72,378 L 84,366 L 84,365 L 87,362 L 87,361 L 89,359 L 89,358 L 91,356 L 91,355 L 92,354 L 92,353 L 94,351 L 94,350 L 95,349 L 95,348 L 96,347 L 96,346 L 98,343 L 98,341 L 100,338 L 100,336 L 101,335 L 101,333 L 102,332 L 102,330 L 103,329 L 103,326 L 104,325 L 104,321 L 105,320 L 105,312 L 106,311 L 106,305 L 105,304 L 105,295 L 104,294 L 104,291 L 103,290 L 103,287 L 102,286 L 102,284 L 101,283 L 101,281 L 99,278 L 99,276 L 98,275 L 98,273 L 97,272 L 97,266 L 99,264 L 99,263 L 100,262 L 100,261 L 102,259 L 102,258 L 103,257 L 103,256 L 104,255 L 104,254 L 106,252 L 106,251 L 107,250 L 107,249 L 109,247 L 109,246 L 111,244 L 111,243 L 112,242 L 112,241 L 114,239 L 114,238 L 115,237 L 115,236 L 117,234 L 117,233 L 119,231 L 119,230 L 120,229 L 120,228 L 122,226 L 122,225 L 123,224 L 123,223 L 125,221 L 125,220 L 127,218 L 127,217 L 128,216 L 128,215 L 130,213 L 130,212 L 131,211 L 131,210 L 133,208 L 133,207 L 135,205 L 135,204 L 136,203 L 136,202 L 137,201 L 137,200 L 139,198 L 139,197 L 141,195 L 141,194 L 142,193 L 142,192 L 144,190 L 144,189 L 145,188 L 145,187 L 147,185 L 147,184 L 149,182 L 149,181 L 150,180 L 150,179 L 152,177 L 152,176 L 153,175 L 153,174 L 155,172 L 155,171 L 157,169 L 157,168 L 158,167 L 158,166 L 160,164 L 160,163 L 161,162 L 161,161 L 163,159 L 163,158 L 164,157 L 164,156 L 166,154 L 166,153 L 168,151 L 168,150 L 169,149 L 169,148 L 171,146 L 171,145 L 172,144 L 172,143 L 174,141 L 174,140 L 176,138 L 176,137 L 177,136 L 177,135 L 179,133 L 179,132 L 181,130 L 181,129 L 182,128 L 182,127 L 184,125 L 184,124 L 185,123 L 185,122 L 187,120 L 187,119 L 189,117 L 189,116 L 190,115 L 190,114 L 192,112 L 192,111 L 194,109 L 194,108 L 195,107 L 195,106 L 197,104 L 197,103 L 199,101 L 199,100 L 201,98 L 201,97 L 202,96 L 202,95 L 204,93 L 204,92 L 206,90 L 206,89 L 208,87 L 208,86 L 209,85 L 209,84 L 211,82 L 211,81 L 213,79 L 213,78 L 215,76 L 215,75 L 217,73 L 217,72 L 218,71 L 218,70 L 220,68 L 220,67 L 222,65 L 222,64 L 224,62 L 224,61 L 226,59 L 226,58 L 228,56 L 230,58 L 230,59 L 231,60 L 231,61 L 233,63 L 233,64 L 235,66 L 235,67 L 237,69 L 237,70 L 238,71 L 238,72 L 240,74 L 240,75 L 242,77 L 242,78 L 244,80 L 244,81 L 245,82 L 245,83 L 247,85 L 247,86 L 249,88 L 249,89 L 250,90 L 250,91 L 252,93 L 252,94 L 254,96 L 254,97 L 256,99 L 256,100 L 257,101 L 257,102 L 259,104 L 259,105 L 261,107 L 261,108 L 262,109 L 262,110 L 264,112 L 264,113 L 266,115 L 266,116 L 268,118 L 268,119 L 269,120 L 269,121 L 271,123 L 271,124 L 273,126 L 273,127 L 274,128 L 274,129 L 276,131 L 276,132 L 278,134 L 278,135 L 279,136 L 279,137 L 281,139 L 281,140 L 283,142 L 283,143 L 284,144 L 284,145 L 286,147 L 286,148 L 288,150 L 288,151 L 289,152 L 289,153 L 291,155 L 291,156 L 293,158 L 293,159 L 294,160 L 294,161 L 296,163 L 296,164 L 297,165 L 297,166 L 299,168 L 299,169 L 301,171 L 301,172 L 303,174 L 303,175 L 304,176 L 304,177 L 306,179 L 306,180 L 307,181 L 307,182 L 309,184 L 309,185 L 311,187 L 311,188 L 312,189 L 312,190 L 314,192 L 314,193 L 316,195 L 316,196 L 317,197 L 317,198 L 319,200 L 319,201 L 320,202 L 320,203 L 322,205 L 322,206 L 324,208 L 324,209 L 325,210 L 325,211 L 327,213 L 327,214 L 328,215 L 328,216 L 330,218 L 330,219 L 332,221 L 332,222 L 333,223 L 333,224 L 335,226 L 335,227 L 336,228 L 336,229 L 338,231 L 338,232 L 339,233 L 339,234 L 341,236 L 341,237 L 343,239 L 343,240 L 345,242 L 345,243 L 346,244 L 346,245 L 348,247 L 348,248 L 349,249 L 349,250 L 351,252 L 351,253 L 353,255 L 353,256 L 354,257 L 354,258 L 356,260 L 356,261 L 357,262 L 357,263 L 359,265 L 359,266 L 360,267 L 360,272 L 359,273 L 359,274 L 357,277 L 357,279 L 355,282 L 355,284 L 353,287 L 353,290 L 352,291 L 352,293 L 351,294 L 351,299 L 350,300 L 350,320 L 351,321 L 351,326 L 352,327 L 352,330 L 353,331 L 353,334 L 354,335 L 354,337 L 356,340 L 356,342 L 357,343 L 357,345 L 358,346 L 358,347 L 359,348 L 359,349 L 360,350 L 360,351 L 361,352 L 361,353 L 363,355 L 363,356 L 365,358 L 365,359 L 366,360 L 366,361 L 369,364 L 369,365 L 373,369 L 373,370 L 379,376 L 380,376 L 384,380 L 385,380 L 387,382 L 388,382 L 389,383 L 390,383 L 392,385 L 394,385 L 397,387 L 399,387 L 400,388 L 402,388 L 403,389 L 407,389 L 408,390 L 420,390 L 421,389 L 424,389 L 425,388 L 427,388 L 428,387 L 430,387 L 431,386 L 432,386 L 433,385 L 434,385 L 436,383 L 437,383 L 440,380 L 441,380 L 443,378 L 443,377 L 447,373 L 447,372 L 449,370 L 449,369 L 450,368 L 450,367 L 452,364 L 452,362 L 453,361 L 453,359 L 454,358 L 454,355 L 455,354 L 455,348 L 456,347 L 456,338 L 455,337 L 455,331 L 454,330 L 454,326 L 453,325 L 453,322 L 452,321 L 452,319 L 451,318 L 451,316 L 449,313 L 449,311 L 448,310 L 448,309 L 447,308 L 447,307 L 446,306 L 446,305 L 445,304 L 445,303 L 443,301 L 443,300 L 442,299 L 442,298 L 440,296 L 440,295 L 437,292 L 437,291 L 433,287 L 433,286 L 423,276 L 422,276 L 419,273 L 418,273 L 415,270 L 414,270 L 412,268 L 411,268 L 410,267 L 409,267 L 408,266 L 407,266 L 406,265 L 405,265 L 404,264 L 403,264 L 400,262 L 398,262 L 397,261 L 395,261 L 394,260 L 393,260 L 392,259 L 391,259 L 390,258 L 389,258 L 387,256 L 387,255 L 386,254 L 386,253 L 385,252 L 385,251 L 383,249 L 383,248 L 382,247 L 382,246 L 380,244 L 380,243 L 379,242 L 379,241 L 377,239 L 377,238 L 376,237 L 376,236 L 374,234 L 374,233 L 373,232 L 373,231 L 371,229 L 371,228 L 370,227 L 370,226 L 368,224 L 368,223 L 366,221 L 366,220 L 365,219 L 365,218 L 363,216 L 363,215 L 362,214 L 362,213 L 360,211 L 360,210 L 359,209 L 359,208 L 357,206 L 357,205 L 356,204 L 356,203 L 354,201 L 354,200 L 352,198 L 352,197 L 351,196 L 351,195 L 349,193 L 349,192 L 348,191 L 348,190 L 346,188 L 346,187 L 345,186 L 345,185 L 343,183 L 343,182 L 341,180 L 341,179 L 340,178 L 340,177 L 338,175 L 338,174 L 337,173 L 337,172 L 335,170 L 335,169 L 334,168 L 334,167 L 332,165 L 332,164 L 331,163 L 331,162 L 329,160 L 329,159 L 327,157 L 327,156 L 326,155 L 326,154 L 324,152 L 324,151 L 323,150 L 323,149 L 321,147 L 321,146 L 319,144 L 319,143 L 318,142 L 318,141 L 316,139 L 316,138 L 314,136 L 314,135 L 313,134 L 313,133 L 311,131 L 311,130 L 309,128 L 309,127 L 308,126 L 308,125 L 306,123 L 306,122 L 304,120 L 304,119 L 303,118 L 303,117 L 301,115 L 301,114 L 299,112 L 299,111 L 297,109 L 297,108 L 296,107 L 296,106 L 294,104 L 294,103 L 292,101 L 292,100 L 290,98 L 290,97 L 288,95 L 288,94 L 286,92 L 286,91 L 284,89 L 284,88 L 282,86 L 282,85 L 280,83 L 280,82 L 279,81 L 279,80 L 277,78 L 277,77 L 275,75 L 275,74 L 273,72 L 273,71 L 271,69 L 271,68 L 269,66 L 269,65 L 268,64 L 268,63 L 266,61 L 266,60 L 264,58 L 264,57 L 262,55 L 262,54 L 260,52 L 260,51 L 258,49 L 258,48 L 257,47 L 257,46 L 255,44 L 255,43 L 253,41 L 253,39 L 254,38 L 254,37 L 256,34 L 256,30 L 257,29 L 257,24 L 256,23 L 256,20 L 255,19 L 255,17 L 254,16 L 254,15 L 253,14 L 253,13 L 250,10 L 250,9 L 248,7 L 247,7 L 245,5 L 244,5 L 242,3 L 241,3 L 240,2 L 238,2 L 237,1 L 234,1 L 233,0 L 224,0 L 223,1 L 220,1 L 219,2 L 217,2 L 216,3 L 215,3 L 214,4 L 213,4 L 212,5 Z"/></svg><b>Spoon Clan</b>
+  </a>
+  <nav class="nav" aria-label="Page sections">
+    <a class="opt" href="#how">How it works</a>
+    <a class="opt" href="#pricing">Pricing</a>
+    <a href="#download">Download</a>
+    <a href="#privacy">Privacy</a>
+    <a class="opt" href="#terms">Terms</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{padding-block:clamp(32px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.eyebrow{font-weight:700;color:var(--wine);font-size:15px;margin:0 0 10px}
+.hero h1{font-size:clamp(36px,5.4vw,56px);margin-bottom:18px}
+.hero h1 em{font-weight:400}
+.lead{font-size:clamp(18px,2vw,20px);color:var(--muted);margin:0 0 26px;max-width:32em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 24px;border-radius:10px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--wine)}
+.btn.primary{background:var(--wine);color:#FFF9EF}
+.btn.primary:hover{background:var(--wine2)}
+.btn.secondary{background:transparent;color:var(--wine)}
+.btn.secondary:hover{background:var(--butter)}
+.btn svg{flex:none}
+.fine{font-size:14px;color:var(--muted);margin:14px 0 0}
+.phone{justify-self:center;background:var(--butter);border:1px solid var(--yellow);border-radius:28px;padding:22px 22px 0;width:min(100%,340px);overflow:hidden;margin:0}
+.phone img{display:block;width:100%;height:auto;border-radius:22px 22px 0 0;border:8px solid #2B211D;border-bottom:0;box-shadow:0 18px 40px rgba(43,33,29,.18)}
+.phone figcaption{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phone{width:min(100%,300px)}}
+</style>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">The family cookbook app</p>
+    <h1>Every recipe has a story. <em>Keep both.</em></h1>
+    <p class="lead">Spoon Clan gathers your family’s recipes, the memories behind them and the voices that tell them, in one private place. When you’re ready, it becomes a printed cookbook for every kitchen in the family.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#download">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+        Get the app
+      </a>
+      <a class="btn secondary" href="#how">How it works</a>
+    </div>
+    <p class="fine">Private to your family · Stored in the EU · No ads, no tracking</p>
+  </div>
+  <figure class="phone">
+    <img src="app-home.jpg" width="600" height="1298" alt="The Spoon Clan app home screen showing a family cookbook and recently added recipes">
+    <figcaption>The app, with sample recipes</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.band{padding-block:clamp(36px,5vw,72px);border-top:1px solid var(--line)}
+.band h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:14px}
+.band .intro{color:var(--muted);margin:0 0 28px;max-width:40em}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.tile h3{font-size:20px;margin-bottom:6px}
+.tile p{margin:0;color:var(--muted);font-size:16px}
+.num{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--butter);border:1px solid var(--yellow);font-family:"Libre Baskerville",Georgia,serif;font-weight:700;color:var(--wine);margin-bottom:14px}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--rose);margin-bottom:14px}
+.ic svg{stroke:var(--wine)}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="intro">One person starts a clan, the family joins with an invite, and everyone adds what they remember.</p>
+  <div class="grid3">
+    <div class="tile"><div class="num" aria-hidden="true">1</div><h3>Start your clan</h3><p>Name your family cookbook and set how long you’ll collect for. Invite relatives with a private link. Only people you invite can see anything.</p></div>
+    <div class="tile"><div class="num" aria-hidden="true">2</div><h3>Add recipes your way</h3><p>Type a recipe, photograph a handwritten card, or record someone telling it in their own words. Add the story behind it and a photo of the dish.</p></div>
+    <div class="tile"><div class="num" aria-hidden="true">3</div><h3>Make it a book</h3><p>Recipes fall into chapters as you go. When the family is ready, lock the book and order printed copies, one for every kitchen.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--butter);border-top-color:var(--yellow)"><div class="wrap">
+  <h2>Made for the whole family</h2>
+  <p class="intro" style="color:var(--ink)">Large text, simple screens and no passwords, so grandparents can join in too.</p>
+  <div class="grid3">
+    <div class="tile"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></div><h3>Keep the handwriting</h3><p>Scan Nana’s recipe cards and keep the original next to the typed version.</p></div>
+    <div class="tile"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div><h3>Hear them tell it</h3><p>Record the voice behind the recipe. The printed book can carry a code that plays it.</p></div>
+    <div class="tile"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Every version counts</h3><p>Mum makes it with seeds, your cousin with oats. Keep each family variation, credited to its cook.</p></div>
+  </div>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.plan.hi{border:2px solid var(--wine)}
+.plan h3{font-size:19px}
+.price{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;color:var(--wine);font-size:22px;margin:6px 0 2px;white-space:nowrap}
+.plan p{margin:0;color:var(--muted);font-size:15px}
+.note{background:var(--rose);border:1px solid var(--blush);border-radius:14px;padding:18px 20px;margin-top:18px}
+.note p{margin:0}
+</style>
+<section class="band" id="pricing"><div class="wrap">
+  <h2>Pricing</h2>
+  <p class="intro">Every new clan starts with a 30-day free trial. Only the person who starts the clan pays; everyone they invite joins free.</p>
+  <div class="plans">
+    <div class="plan hi"><h3>Book season</h3><div class="price">€44.99</div><p>One payment, no subscription. Six months of collecting, up to 16 people.</p></div>
+    <div class="plan"><h3>Small</h3><div class="price">€5.99<small style="font-size:14px"> /month</small></div><p>You and up to 5 family members. €59.99 a year.</p></div>
+    <div class="plan"><h3>Family</h3><div class="price">€8.99<small style="font-size:14px"> /month</small></div><p>You and up to 15 family members. €89.99 a year.</p></div>
+    <div class="plan"><h3>Whole Clan</h3><div class="price">€16.99<small style="font-size:14px"> /month</small></div><p>Everyone, with no limit. €169.99 a year.</p></div>
+  </div>
+  <div class="note"><p><b>Your book stays yours.</b> When collecting ends, your cookbook becomes a Keepsake: free to read, cook from and listen to for good. Nothing is deleted. Printed books are priced separately, per copy. Prices include VAT.</p></div>
+  <p class="fine">Spoon Clan is in testing. Nobody is charged during the test, and paid plans start only when the app launches in the App Store and Google Play.</p>
+</div></section>
+
+<style>
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.dl .tile{display:flex;flex-direction:column;gap:12px}
+.dl .tile p{flex:1}
+.tag{display:inline-block;background:var(--butter);border:1px solid var(--yellow);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;color:var(--ink);align-self:flex-start}
+.tag.soon{background:var(--rose);border-color:var(--blush)}
+</style>
+<section class="band" id="download"><div class="wrap">
+  <h2>Get Spoon Clan</h2>
+  <p class="intro">Spoon Clan is in early testing with families. Thank you for helping us make it right.</p>
+  <div class="dl">
+    <div class="tile"><span class="tag">Test version</span><h3>Android</h3><p>Install the test app on your Android phone. The download page explains the two quick install steps.</p><a class="btn primary" href="https://pixel-mixel.github.io/spoon-clan-web/android/">Download for Android</a></div>
+    <div class="tile"><span class="tag">Test version</span><h3>Web</h3><p>Use Spoon Clan in your browser on any phone, tablet or computer, with the same account.</p><a class="btn secondary" href="https://pixel-mixel.github.io/spoon-clan-web/">Open in your browser</a></div>
+    <div class="tile"><span class="tag soon">Coming soon</span><h3>iPhone and iPad</h3><p>The App Store version is on its way. Until then, the web version works on iPhone.</p><a class="btn secondary" href="mailto:hello@spoonclan.app?subject=Tell%20me%20when%20Spoon%20Clan%20is%20on%20iPhone">Tell me when it’s ready</a></div>
+  </div>
+  <p class="fine">Questions or found a problem? Email <a href="mailto:hello@spoonclan.app">hello@spoonclan.app</a>. We read every message.</p>
+</div></section>
+
+<style>
+.legal{background:#FFFDF8}
+.legal .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.toc{position:sticky;top:90px;align-self:start}
+.toc p{font-weight:700;margin:0 0 8px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.toc a{display:block;padding:6px 0 6px 14px;text-decoration:none;color:var(--ink);font-size:15px}
+.toc a:hover{color:var(--wine)}
+.doc{max-width:720px}
+.doc section{padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.doc section:last-child{border-bottom:0}
+.doc h2{font-size:clamp(26px,3vw,32px);margin-bottom:6px}
+.doc h3{font-size:19px;margin:24px 0 6px}
+.doc p,.doc li{font-size:16px}
+.doc ul{padding-left:20px}
+.doc li{margin:4px 0}
+.upd{color:var(--muted);font-size:14px;margin:0 0 16px}
+.boxed{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.steps{margin:0;padding-left:22px}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+.facts dt{font-weight:700}
+.facts dd{margin:0}
+@media(max-width:820px){.legal .wrap{grid-template-columns:minmax(0,1fr)}.toc{position:static}}
+@media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}.facts dd{margin-bottom:8px}}
+</style>
+<div class="band legal" id="legal-pages"><div class="wrap">
+  <nav class="toc" aria-label="Legal pages">
+    <p>The small print</p>
+    <ol>
+      <li><a href="#privacy">Privacy Policy</a></li>
+      <li><a href="#terms">Terms of Use</a></li>
+      <li><a href="#delete-account">Delete your account</a></li>
+      <li><a href="#safety">Safety and reporting</a></li>
+      <li><a href="#legal">Legal notice</a></li>
+    </ol>
+  </nav>
+  <div class="doc">
+
+<section id="privacy" aria-labelledby="privacy-h">
+  <h2 id="privacy-h">Privacy Policy</h2>
+  <p class="upd">Updated 25 December 2026</p>
+  <p>Spoon Clan is operated by Loonex Labs Limited, registered in Ireland (CRO 832603), 40 Dame Street, Dublin 2, D02 VA44, Ireland. Loonex Labs Limited is the controller of your personal data in the Spoon Clan app and on this website. For any privacy question or request, email <a href="mailto:hello@spoonclan.app">hello@spoonclan.app</a>.</p>
+
+  <h3>The short version</h3>
+  <ul>
+    <li>What you add to a clan is visible only to the members of that clan.</li>
+    <li>Your data is stored in the EU (Ireland).</li>
+    <li>No ads, no selling of data, no tracking cookies and no analytics in the app.</li>
+    <li>You can delete your account in the app at any time.</li>
+  </ul>
+
+  <h3>What we collect</h3>
+  <ul>
+    <li><b>Account:</b> your email address, the name you show the family, and your place in the family if you add it (for example “Granddaughter”).</li>
+    <li><b>What you add:</b> recipes, family variations, memories, stories and notes, the names of the people they are credited to, and photos (of dishes, handwritten recipe cards and family moments) and voice recordings.</li>
+    <li><b>Clan details:</b> which clans you belong to, your role, invites you create, reports you send, and how many printed copies you would like.</li>
+    <li><b>Technical records:</b> sign-in events and server logs (such as time and IP address) that keep the service secure and working.</li>
+  </ul>
+  <p>The app asks for your camera, photos or microphone only when you choose to take a photo, pick one or record. Nothing is captured in the background.</p>
+
+  <h3>Why we use it, and on what legal basis</h3>
+  <ul>
+    <li>To provide Spoon Clan to you and your family: your account, your clans, and showing your clan’s content to its members. Basis: our contract with you.</li>
+    <li>To keep the service safe, handle reports and prevent abuse. Basis: our legitimate interest in a safe service.</li>
+    <li>To send emails you need, such as sign-in codes. Basis: our contract with you. We do not send marketing emails.</li>
+    <li>To meet legal duties, such as accounting records once paid plans start. Basis: legal obligation.</li>
+  </ul>
+
+  <h3>Who can see your content</h3>
+  <p>Everything you add to a clan is visible to the members of that clan, and only to them. The clan owner can edit or remove any content in the clan and remove members. Spoon Clan staff do not look at your content except when you ask us for help, when someone reports content to us, or when the law requires it.</p>
+  <p>Family stories often mention other people. Please add photos, recordings and stories of others only with their permission, and of children only if you are their parent or guardian or have that person’s permission.</p>
+
+  <h3>Service providers</h3>
+  <ul>
+    <li><b>Supabase</b>: database, sign-in and file storage, hosted in the EU (Ireland, AWS eu-west-1).</li>
+    <li><b>Zoho</b> (EU data centre): sends our emails, including sign-in codes, from hello@spoonclan.app.</li>
+    <li><b>GitHub</b>: hosts this website and the test app downloads; like any web host it receives standard connection details such as your IP address.</li>
+  </ul>
+  <p>Some of these companies are based outside the EU. Where your data could be accessed from outside the EU, it is protected by the provider’s safeguards, such as the EU Standard Contractual Clauses or the EU-US Data Privacy Framework. When paid plans and printed books launch, we will add the app stores and the printing company to this list before any of your data reaches them.</p>
+
+  <h3>Storage on your device</h3>
+  <p>The app keeps you signed in. On phones, your session is encrypted, with its key kept in your phone’s secure keychain. In the web version, your sign-in is kept in your browser’s storage. These are needed for the app to work. This website sets no cookies.</p>
+
+  <h3>How long we keep it</h3>
+  <p>We keep your account and content until you delete them, or until you delete your account. When a clan’s plan ends, its cookbook stays readable for its members; nothing is deleted because a plan ends. Server logs are kept for a short period for security. If we keep backups, removed data disappears from them within 7 days.</p>
+
+  <h3>Children</h3>
+  <p>You must be 16 or older to create a Spoon Clan account. Younger family members can take part through a parent or other adult in the clan.</p>
+
+  <h3>Your rights</h3>
+  <p>You can ask us for a copy of your data, to correct it, to delete it, to restrict or object to how we use it, and to receive it in a portable format. Email <a href="mailto:hello@spoonclan.app">hello@spoonclan.app</a> from your account email address. We will reply within one month. If you are unhappy with how we handle your data, you can complain to the Data Protection Commission in Ireland (<a href="https://www.dataprotection.ie">dataprotection.ie</a>) or your local data protection authority.</p>
+
+  <h3>Changes</h3>
+  <p>If we change this policy in a way that matters, we will tell you in the app or by email before the change applies.</p>
+</section>
+
+<section id="terms" aria-labelledby="terms-h">
+  <h2 id="terms-h">Terms of Use</h2>
+  <p class="upd">Updated 25 December 2026</p>
+  <p>These terms are an agreement between you and Loonex Labs Limited (“we”), which operates Spoon Clan. By creating an account you accept them.</p>
+
+  <h3>Test version</h3>
+  <p>Spoon Clan is currently in testing. Features may change, and the service may sometimes be unavailable. Nothing is charged during the test. We will tell you before anything you added is affected by a change.</p>
+
+  <h3>Your account</h3>
+  <p>You must be 16 or older. Keep access to your email account secure, because sign-in codes are sent there. You are responsible for what happens in your account.</p>
+
+  <h3>Clans and roles</h3>
+  <p>A clan is a private family space with one owner. The owner invites members, can edit or remove any content in the clan, can remove members, can lock the book for printing, and can hand ownership to another member. Members add their own recipes and memories and can edit and delete their own content. If you leave a clan or are removed, what you added stays in the family’s book unless you delete it first or ask us to.</p>
+
+  <h3>Your content</h3>
+  <p>You keep the rights to everything you add. You give us permission to store it, show it to the members of your clan and, when your clan orders printed copies, to prepare and print it for them. You must have the right to add what you share, including photos, recordings and stories of other people. Do not add anything unlawful, hateful or abusive, anything that sexualises or endangers children, or anything that invades someone’s privacy. We may remove content or suspend accounts that break these rules.</p>
+
+  <h3>Plans and payments</h3>
+  <p>Every new clan has a 30-day free trial. After launch, paid plans for collecting will be sold through the Apple App Store and Google Play, under their payment terms; you can cancel in your store account at any time. When a plan ends, members can still read, listen and order copies, and adding new content pauses until a plan starts again. Printed books will be sold separately, with their own price and delivery terms shown before you order. Your rights under Irish and EU consumer law are not affected.</p>
+
+  <h3>Our responsibility</h3>
+  <p>We work hard to keep Spoon Clan running and your content safe, but we cannot promise the service will always be available or free of errors. Please keep your own copies of photos and recordings that matter to you. We are not responsible for losses we could not reasonably foresee. Nothing in these terms limits our liability where the law does not allow it, including for death or personal injury caused by negligence, or your statutory rights as a consumer.</p>
+
+  <h3>Ending your account</h3>
+  <p>You can delete your account at any time (see below). We may close an account that seriously or repeatedly breaks these terms, and will tell you why unless the law prevents it.</p>
+
+  <h3>Changes and law</h3>
+  <p>We may update these terms as Spoon Clan grows, and will tell you before important changes apply. These terms are governed by the law of Ireland, and the Irish courts have jurisdiction. If you live elsewhere in the EU, you also keep the protection of your own country’s mandatory consumer laws.</p>
+</section>
+
+<section id="delete-account" aria-labelledby="delete-h">
+  <h2 id="delete-h">Delete your Spoon Clan account</h2>
+  <p class="upd">Updated 25 December 2026</p>
+  <div class="boxed">
+    <h3 style="margin-top:0">In the app</h3>
+    <ol class="steps">
+      <li>Open Spoon Clan and tap your initial in the top corner to open <b>Your account</b>.</li>
+      <li>Scroll to <b>Delete account</b>.</li>
+      <li>If you also want everything you added removed, tick <b>Also delete every recipe, memory, photo and recording I added</b>.</li>
+      <li>Tap <b>Delete my account</b> and confirm.</li>
+    </ol>
+    <h3>Without the app</h3>
+    <p style="margin:0">Email <a href="mailto:hello@spoonclan.app?subject=Delete%20my%20Spoon%20Clan%20account">hello@spoonclan.app</a> from the email address you sign in with and ask us to delete your account. Say whether you also want your recipes, memories, photos and recordings deleted. We may ask you to confirm it’s you. We complete requests within 30 days.</p>
+  </div>
+  <h3>What is deleted</h3>
+  <ul>
+    <li>Your sign-in, your profile and your clan memberships are deleted straight away.</li>
+    <li>If you ticked the box (or asked us by email), every recipe, variation, memory, photo and voice recording you added is deleted too.</li>
+    <li>If you didn’t, what you added stays in your family’s cookbook, credited to the name it was given, so the book isn’t left with gaps.</li>
+    <li>If you own a clan with other members, ownership passes to the member who has been in it longest. A clan with nobody else in it is deleted with all of its content and files.</li>
+  </ul>
+  <p>Deleted data disappears from any backups within 7 days. Once paid plans start, we must keep payment and accounting records for six years, without the content of your clan.</p>
+</section>
+
+<section id="safety" aria-labelledby="safety-h">
+  <h2 id="safety-h">Safety and reporting</h2>
+  <p>Clans are private and invite-only. If something in a clan is hurtful, private or shouldn’t be there, tap <b>Report</b> on it. Reports go to the clan owner, who can remove content or members. For anything serious, including anything that sexualises or endangers a child, also email <a href="mailto:hello@spoonclan.app?subject=Safety%20report">hello@spoonclan.app</a>. We act on reports promptly, remove illegal content and report child sexual abuse material to the authorities. If someone is in immediate danger, call 112 or 999.</p>
+</section>
+
+<section id="legal" aria-labelledby="legal-h">
+  <h2 id="legal-h">Legal notice</h2>
+  <dl class="facts">
+    <dt>Operator</dt><dd>Loonex Labs Limited</dd>
+    <dt>Company</dt><dd>Private company limited by shares, registered in Ireland, CRO number 832603</dd>
+    <dt>Registered office</dt><dd>40 Dame Street, Dublin 2, D02 VA44, Ireland</dd>
+    <dt>Email</dt><dd><a href="mailto:hello@spoonclan.app">hello@spoonclan.app</a></dd>
+    <dt>Website</dt><dd>spoonclan.app</dd>
+  </dl>
+  <p class="fine">The Spoon Clan name and emblem belong to Loonex Labs Limited. Fonts: DM Sans and Libre Baskerville, under the SIL Open Font License.</p>
+</section>
+
+  </div>
+</div></div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto}
+footer a{color:var(--ink)}
+</style>
+<footer><div class="wrap">
+  <span>© 2026 Loonex Labs Limited · Spoon Clan</span>
+  <nav aria-label="Footer">
+    <a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#delete-account">Delete account</a><a href="#legal">Legal notice</a><a href="mailto:hello@spoonclan.app">hello@spoonclan.app</a>
+  </nav>
+</div></footer>
+</body>
+</html>
