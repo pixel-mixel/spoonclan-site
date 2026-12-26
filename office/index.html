@@ -221,8 +221,9 @@ const charts = [];
 function chart(id, key, what, dark) {
   const el = $(id); el.innerHTML = '<svg role="img"></svg><div class="tip" hidden></div>'; const svg = el.firstChild, tip = el.lastChild;
   const draw = () => {
+    if (!D) return;
     const w = svg.clientWidth, h = 190, W = D.overview.weeks, top = 22, base = h - 24, max = Math.max(1, ...W.map(x => x[key])), s = w / W.length, bw = Math.min(24, s - 4), ink = dark ? '#DBC9DE' : '#6C566D';
-    if (!w || !D) return;
+    if (!w) return;
     svg.setAttribute('aria-label', what + ', last 12 weeks: ' + W.map(x => x[key]).join(', '));
     svg.innerHTML = `<line x1="0" x2="${w}" y1="${base}" y2="${base}" stroke="${dark ? '#7D6284' : '#E5DAD2'}"/>` + W.map((x, i) => {
       const v = x[key], bh = v / max * (base - top), X = i * s + (s - bw) / 2, last = i === W.length - 1, r = Math.min(4, bh);
