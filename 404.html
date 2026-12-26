@@ -1,4 +1,12 @@
-<!DOCTYPE html><html lang="en-IE"><head><meta charset="utf-8"><title>Home · Spoon Clan</title>
-<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://spoonclan.app/">
-<meta http-equiv="refresh" content="0; url=/"><script>location.replace('/')</script></head>
+<!DOCTYPE html><html lang="en-IE"><head><meta charset="utf-8"><title>Spoon Clan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<!-- Invite links (/join/<code>) and pages inside the web app (/app/...) open the app. Every other unknown address goes to the home page. -->
+<script>
+(function () {
+  var p = location.pathname, m = p.match(/^\/app(\/.*)$/);
+  if (/^\/join(\/|$)/.test(p)) location.replace('/app/#' + p);
+  else if (m && !/^\/app\/(_expo|assets)\//.test(p)) location.replace('/app/#' + m[1] + location.search);
+  else location.replace('/');
+})();
+</script></head>
 <body style="font:16px/1.5 'Avenir Next',system-ui,sans-serif;background:#FFF9EE;color:#35173E;padding:24px"><p><a href="/" style="color:#35173E">Spoon Clan Home</a></p></body></html>
