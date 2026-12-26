@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<title>Spoon Clan back office</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://gwgzmhkgnddofexflcub.supabase.co; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../favicon.svg">
+<!-- The team's page. This file holds no data and no secrets: every number comes from the database, which only
+     answers people in private.staff (see supabase/migrations/20261226120000_back_office.sql in the spoon-clan repo). -->
+<style>
+@font-face{font-family:Gelasio;src:url(../fonts/Gelasio-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(../fonts/NunitoSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(../fonts/NunitoSans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--ink:#35173E;--sub:#6C566D;--rule:#E5DAD2;--paper:#FFF9EE;--lilac:#DED2FF;--soft:#F1EBFF;--van:#FFF3D6;--tan:#FF753D;--bar:#7A4A9E;--bad:#A3261B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.5 "Avenir Next","Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,Gelasio,serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:24px}h3{font-size:18px}p{margin:0}.sub{color:var(--sub);font-size:14px}
+.w{max-width:1120px;margin:auto;padding-inline:20px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+.b{background:var(--tan);color:var(--ink);font-weight:700;border-radius:99px;padding:10px 22px}
+.b2{border:1.5px solid #9A879B;border-radius:99px;padding:8px 18px;font-weight:700;font-size:15px;background:#fff}
+[hidden]{display:none!important}
+.card{background:#fff;border-radius:20px;padding:20px}
+section{padding-block:28px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--ink);color:var(--van)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.wm{display:block;width:128px;height:58px;fill:var(--van)}
+.bar button{color:var(--van);font-weight:700;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{color:#DBC9DE;font-weight:700;padding:10px 14px;border-bottom:4px solid transparent;white-space:nowrap}
+nav button[aria-selected=true]{color:#fff;border-color:var(--tan)}
+.pill{background:var(--tan);color:var(--ink);border-radius:99px;padding:1px 8px;font-size:13px;margin-left:4px}
+.note{background:var(--van);padding-block:10px;font-size:14px}
+.in{max-width:420px;margin:0 auto;padding:56px 20px;display:grid;gap:16px}
+.in input{width:100%;height:52px;border:1.5px solid #9A879B;border-radius:14px;padding:0 16px;background:#fff}
+.in label{font-weight:700;display:grid;gap:6px}
+#err,#msg{color:var(--bad);font-weight:700}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wm" viewBox="150 0 1660 744"><path fill-rule="evenodd" d="M410 284C442 230 502 120 430 153C345 189 290 266 290 302C291 342 386 317 418 395L436 378L439 394L423 412C442 489 302 628 221 668C155 700 142 661 182 594C215 537 278 474 364 426C325 373 202 379 226 307C251 226 331 151 410 120C535 72 544 195 410 284ZM381 448C307 496 250 547 218 604C191 679 350 593 381 448Z"/><path fill-rule="evenodd" d="M413 399C450 371 493 304 511 286C546 254 516 360 507 397C566 278 646 348 621 423C595 501 504 555 502 495C500 462 550 441 577 423C610 321 521 387 484 495C452 589 443 656 389 733C378 715 427 540 485 340L419 416ZM518 483C520 498 550 472 566 441C536 462 518 475 518 483Z"/><path fill-rule="evenodd" d="M684 477C657 506 638 581 622 624C613 653 582 643 593 618C620 562 647 524 659 475C605 446 660 351 710 333C771 311 798 382 750 443C729 470 704 484 684 477ZM659 446C672 498 759 431 757 368C754 304 637 406 659 446Z"/><path fill-rule="evenodd" d="M683 390C688 366 736 342 737 362C736 375 718 361 683 390Z"/><path fill-rule="evenodd" d="M816 476C786 521 774 585 753 625C741 646 716 634 727 608C755 553 778 512 794 472C733 431 837 296 890 338C937 375 862 475 816 476ZM797 446C817 494 902 391 884 357C860 317 779 411 797 446Z"/><path fill-rule="evenodd" d="M819 387C826 363 865 344 869 360C871 373 852 362 819 387Z"/><path fill-rule="evenodd" d="M897 369C960 310 987 298 960 382C987 351 1030 281 1042 342C1048 382 1024 447 1109 358C1064 485 963 483 1008 359C991 351 941 471 919 454C904 443 943 369 934 357L898 380Z"/><path fill-rule="evenodd" d="M1278 271C1352 66 1170 307 1164 451C1159 567 1284 402 1326 348L1333 369C1213 567 1109 611 1129 420C1148 256 1275 105 1308 185C1319 209 1298 250 1278 271Z"/><path fill-rule="evenodd" d="M1324 350C1308 198 1394 -23 1464 15C1534 52 1370 299 1357 346C1357 416 1373 475 1443 364L1450 382C1381 522 1334 497 1324 350ZM1355 310C1439 170 1486 19 1454 30C1417 43 1367 171 1355 310Z"/><path fill-rule="evenodd" d="M1529 299C1583 279 1508 442 1584 351C1612 315 1623 275 1637 286C1648 294 1633 331 1632 357C1662 311 1710 236 1728 317C1738 386 1775 344 1800 305C1780 379 1715 443 1692 367C1681 330 1696 290 1651 367C1585 478 1585 381 1609 319C1568 413 1496 460 1507 371C1477 440 1414 462 1423 395C1431 347 1498 266 1529 299ZM1461 384C1468 427 1532 324 1518 311C1500 302 1456 350 1461 384Z"/></symbol></svg>
+<header class="top">
+  <div class="w bar"><svg class="wm" role="img" aria-label="Spoon Clan"><use href="#wm"/></svg>
+  <div><button id="again" hidden>Refresh</button> <button id="out" hidden>Sign out</button></div></div>
+  <nav class="w" id="tabs" role="tablist" aria-label="Back office" hidden>
+    <button role="tab" data-t="overview">Overview</button><button role="tab" data-t="clans">Clans</button><button role="tab" data-t="emails">Reminders</button><button role="tab" data-t="reports">Reports<span class="pill" id="rc" hidden></span></button>
+  </nav>
+</header>
+<main>
+<form class="in" id="sign" hidden>
+  <h1>Back office</h1>
+  <p id="hint">For the Spoon Clan team. Sign in with your Spoon Clan email.</p>
+  <label id="le">Email<input id="email" type="email" autocomplete="username" required></label>
+  <label id="lc" hidden>Code from the email<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label>
+  <p id="err" role="alert"></p>
+  <button class="b" id="go">Email me a code</button>
+  <button type="button" class="b2" id="other" hidden>Use another email</button>
+</form>
+<p class="w" id="msg" role="status" style="padding-block:20px" hidden></p>
+
+<div id="overview" class="v" hidden>
+<style>
+.hero{background:var(--ink);color:var(--van);padding-block:26px 34px}
+.hero .g{display:grid;gap:24px}
+@media(min-width:820px){.hero .g{grid-template-columns:5fr 7fr;align-items:end}}
+.big{font:700 104px/.9 Georgia,Gelasio,serif;color:#fff;margin-block:14px 10px}
+.hero h1{font-size:clamp(28px,6vw,38px)}.hero .sub{color:#DBC9DE}
+.up{font-weight:700;color:var(--van)}
+.kp{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 16px}
+@media(min-width:720px){.kp{grid-template-columns:repeat(4,1fr)}}
+.kp b{display:block;font:700 40px/1.05 Georgia,Gelasio,serif}
+.two{display:grid;gap:16px}@media(min-width:820px){.two{grid-template-columns:1fr 1fr}}
+.need{display:grid;gap:8px;margin-top:14px}
+.need button{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border-radius:16px;padding:12px 16px;width:100%}
+.need b{font:700 28px/1 Georgia,Gelasio,serif;min-width:38px}.need span{flex:1}
+.f{display:grid;gap:14px;margin-top:16px}.f .r{display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+.f i{grid-column:1/-1;height:14px;background:var(--soft);border-radius:4px;overflow:hidden}.f i u{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.ch{position:relative;margin-top:14px}.ch svg{display:block;width:100%;height:190px;overflow:visible}
+.ch text{font-size:12px;font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:6px 10px;font-size:13px;white-space:nowrap;box-shadow:0 4px 14px #35173e22}
+.scroll{overflow-x:auto}table{border-collapse:separate;border-spacing:2px;font-size:14px;width:100%}
+th{font-weight:700;text-align:left;color:var(--sub);font-size:13px;padding:4px 6px;white-space:nowrap}
+.ret td{text-align:center;padding:8px 2px;border-radius:6px;min-width:40px;font-size:13px;font-variant-numeric:tabular-nums}
+.ret th:first-child{position:sticky;left:0;background:#fff}
+details summary{cursor:pointer;font-weight:700;font-size:14px;padding-block:10px;color:var(--sub)}
+.m{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin-block:6px 4px}.m u{display:block;height:100%;background:var(--bar)}
+</style>
+  <div class="hero"><div class="w g"><div><h1>Families cooking together</h1><p class="big" id="n1"></p><p class="up" id="n2"></p><p class="sub" style="margin-top:8px">Clans where two or more people added something, counted over the last 7 days. The one number to grow: it means relatives join and take part.</p></div>
+  <div class="ch" id="c1"></div></div></div>
+  <div class="w">
+  <section><h2>Needs a look</h2><div class="need" id="need"></div></section>
+  <section style="border-top:1px solid var(--rule)"><div class="kp" id="kp"></div></section>
+  <section class="two"><div class="card"><h2>Recipes added each week</h2><div class="ch" id="c2"></div></div>
+  <div class="card"><h2>New clans each week</h2><div class="ch" id="c3"></div></div></section>
+  <section class="two" style="padding-top:0"><div class="card"><h2>How far families get</h2><p class="sub" style="margin-top:6px">Share of all clans that reached each step. A family can reach them in any order.</p><div class="f" id="fun"></div></div>
+  <div class="card"><h2>Do they keep adding?</h2><p class="sub" style="margin-top:6px">Share of clans that added something in each week after they started. Finished books are left out: that is success, not loss.</p><div class="scroll" id="ret" style="margin-top:12px"></div></div></section>
+  <section style="padding-top:0"><div class="card"><h2>Running the service</h2><div class="two" id="svc" style="margin-top:14px"></div></div></section>
+  <section style="padding-top:0"><details><summary>Weekly numbers as a table</summary><div class="scroll" id="tbl"></div></details>
+  <p class="sub">Counted from the database, not tracked in the app. Deleted recipes and clans disappear from past weeks too. Weeks start on Monday. <span id="asof"></span></p>
+  <label class="sub" style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="ours" style="width:20px;height:20px;accent-color:var(--ink)"> <span id="ourst"></span></label></section>
+  </div>
+</div>
+
+<div id="clans" class="v" hidden>
+<style>
+.fl{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 12px;margin-inline:-20px;scrollbar-width:none}
+.fl button{white-space:nowrap;border-radius:99px;background:#F6EDE4;padding:8px 16px;font-weight:700;font-size:14px}.fl button[aria-pressed=true]{background:var(--ink);color:var(--van)}
+.fi{display:flex;gap:10px;margin-block:16px 12px}.fi input,.fi select{height:48px;border:1.5px solid #9A879B;border-radius:14px;padding:0 14px;background:#fff;flex:1}
+.cl{background:#fff;border-radius:18px;margin-bottom:10px}
+.cl summary{list-style:none;padding:16px 18px;display:grid;gap:4px;color:var(--ink);font-size:15px;font-weight:500}.cl summary::-webkit-details-marker{display:none}
+.hd{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.tag{flex:none;font-size:13px;font-weight:700;border-radius:99px;padding:3px 11px;white-space:nowrap;background:var(--soft)}
+.tag.bad{background:#FBE3E0;color:var(--bad)}.tag.warn{background:var(--van)}.tag.done{background:var(--ink);color:var(--van)}
+.more{padding:0 18px 18px;display:grid;gap:12px}.more dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:0}.more dt{font-size:13px;color:var(--sub)}.more dd{margin:0;font-weight:700}
+.mail{background:var(--soft);border-radius:14px;padding:14px 16px;white-space:pre-line;font-size:15px}.mail b{display:block;margin-bottom:6px}
+</style>
+<div class="w"><section><h2>Clans</h2><div class="fi"><input id="q" type="search" placeholder="Clan or owner" aria-label="Search clans"><select id="sort" aria-label="Sort"><option value="help">Needs help first</option><option value="new">Newest</option><option value="last">Last active</option><option value="due">Closing soonest</option><option value="rec">Most recipes</option></select></div>
+<div class="fl" id="fl"></div><div id="list"></div></section></div>
+</div>
+
+<div id="emails" class="v" hidden><div class="w"><section><h2>Reminder emails</h2>
+<p style="margin-top:8px;max-width:65ch"><b>Nothing is sent yet.</b> This shows which email each owner would get today, so the rules can be judged first. At most one per clan at a time, the most useful first.</p>
+<div id="seq" style="margin-top:18px"></div></section></div></div>
+
+<div id="reports" class="v" hidden><div class="w"><section><h2>Reports</h2>
+<p class="sub" style="margin-top:6px;max-width:65ch">Reports about something a clan’s owner added come to us. The reported content isn’t shown here.</p><div id="rep" style="margin-top:16px;display:grid;gap:10px"></div></section></div></div>
+</main>
+<script>
+{
+const URL_ = 'https://gwgzmhkgnddofexflcub.supabase.co', KEY = 'sb_publishable_H3YRqzINdy7hHZN90rXRRQ_4t3TA-F7';
+const demo = window.DEMO, $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const num = n => Number(n || 0).toLocaleString('en-IE'), pl = (n, one, many) => `${num(n)} ${n === 1 ? one : many || one + 's'}`;
+const mem = { get: () => { try { return JSON.parse(sessionStorage.getItem('office')) } catch { return null } }, set: v => { try { v ? sessionStorage.setItem('office', JSON.stringify(v)) : sessionStorage.removeItem('office') } catch {} } };
+let ses = mem.get(), D = null, tab = 'overview', flt = 'all';
+
+// ---------- talking to the database ----------
+const post = (path, body, token) => fetch(URL_ + path, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json', ...(token && { Authorization: 'Bearer ' + token }) }, body: JSON.stringify(body) });
+const keep = j => mem.set(ses = { a: j.access_token, r: j.refresh_token });
+async function rpc(fn, args = {}) {
+  let r = await post('/rest/v1/rpc/' + fn, args, ses?.a);
+  if (r.status === 401 && ses?.r) {
+    const f = await post('/auth/v1/token?grant_type=refresh_token', { refresh_token: ses.r });
+    if (!f.ok) throw Error('SIGN_IN_AGAIN');
+    keep(await f.json()); r = await post('/rest/v1/rpc/' + fn, args, ses.a);
+  }
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw Error(r.status === 401 ? 'SIGN_IN_AGAIN' : j?.message || 'The database did not answer');
+  return j;
+}
+function askSignIn(why) {
+  mem.set(ses = null); D = null; tab = 'overview'; flt = 'all'; document.querySelectorAll('.v').forEach(v => v.hidden = true);
+  $('tabs').hidden = $('again').hidden = $('out').hidden = $('msg').hidden = true; $('sign').hidden = false; step(false); $('err').textContent = why || '';
+}
+function step(code) { $('le').hidden = code; $('lc').hidden = !code; $('other').hidden = !code; $('go').textContent = code ? 'Sign in' : 'Email me a code'; $('code').value = '';
+  $('hint').textContent = code ? 'If this address has access, a code is on its way. It can take a minute.' : 'For the Spoon Clan team. Sign in with your Spoon Clan email.'; if (code) $('code').focus(); }
+$('sign').onsubmit = async e => {
+  e.preventDefault(); $('err').textContent = ''; $('go').disabled = true;
+  const email = $('email').value.trim();
+  try {
+    if ($('lc').hidden) {
+      const r = await post('/auth/v1/otp', { email, create_user: false });
+      if (r.status === 429) throw Error('Too many codes asked for. Wait a minute and try again.');
+      if (r.status >= 500) throw Error('The email could not be sent. Try again in a minute.');
+      step(true);
+    } else {
+      const r = await post('/auth/v1/verify', { type: 'email', email, token: $('code').value.trim() });
+      if (!r.ok) throw Error('That code is wrong or has expired.');
+      keep(await r.json()); $('sign').hidden = true; await load();
+    }
+  } catch (x) { $('err').textContent = x instanceof TypeError ? 'No connection. Check the internet and try again.' : x.message } finally { $('go').disabled = false }
+};
+$('other').onclick = () => { step(false); $('err').textContent = '' };
+$('out').onclick = () => { if (ses) post('/auth/v1/logout?scope=local', {}, ses.a).catch(() => {}); askSignIn() };
+$('again').onclick = () => load(); $('ours').onchange = () => load();
+
+async function load() {
+  $('again').disabled = true; $('msg').hidden = !!D; $('msg').textContent = 'Counting…';
+  try {
+    if (demo) D = demo;
+    else { const a = { p_include_ours: $('ours').checked }; const [overview, clans, reports] = await Promise.all([rpc('staff_overview', a), rpc('staff_clans', a), rpc('staff_reports')]); D = { overview, clans, reports } }
+    $('msg').hidden = true; $('tabs').hidden = false; $('again').hidden = $('out').hidden = !!demo; draw();
+  } catch (x) {
+    if (/SIGN_IN_AGAIN/.test(x.message)) askSignIn('Please sign in again.');
+    else if (/NOT_STAFF/.test(x.message)) askSignIn('This account doesn’t have access to the back office.');
+    else { $('msg').hidden = false; $('msg').textContent = 'That didn’t load. ' + (x instanceof TypeError ? 'Check the internet connection.' : x.message); $('again').hidden = false }
+  } finally { $('again').disabled = false }
+}
+
+// ---------- words ----------
+const HEALTH = { at_risk: ['Closing, few recipes', 'bad'], stuck: ['No recipe yet', 'bad'], ended: ['Date passed', 'warn'], quiet: ['Gone quiet', 'warn'], alone: ['Cooking alone', 'warn'], new: ['Just started', ''], on_track: ['On track', ''], finished: ['Finished', 'done'] };
+const order = Object.keys(HEALTH);
+const ago = t => { if (!t) return 'nothing added yet'; const d = Math.floor((Date.parse(D.overview.generated_at) - Date.parse(t)) / 864e5); return d < 1 ? 'added today' : d === 1 ? 'added yesterday' : `added ${d} days ago` };
+const due = c => c.status !== 'collecting' ? 'book finished' : c.days_left > 0 ? pl(c.days_left, 'day') + ' left' : 'date passed ' + (c.days_left > -1 ? 'today' : pl(-c.days_left, 'day') + ' ago');
+const so = c => c.recipes ? `${pl(c.recipes, 'recipe')}` : 'no recipes yet';
+const mark = c => [100, 50, 25, 10].find(n => c.recipes >= n);
+// One email per rule, in the order the database chooses them (private.nudge_for).
+const MAIL = {
+  last_week: { when: 'The collecting date is 7 days away or less', s: c => `${pl(c.days_left, 'day')} left for ${c.title}`, b: c => `Your cookbook has ${so(c)} so far. It closes in ${pl(c.days_left, 'day')}, and then it’s ready to be finished.\n\nIs anyone’s favourite still missing? Ask them now, or move the date if you need longer.` },
+  finished: { when: 'The book was finished in the last 7 days, and nobody has asked for copies', s: c => `${c.title} is finished`, b: c => `${pl(c.recipes, 'recipe')} from ${pl(c.cooks, 'cook')}. Well done, all of you.\n\nAsk everyone how many printed copies they would like, so you have the family total ready.` },
+  first_recipe: { when: '2 to 14 days after starting, still no recipe', s: () => 'Start with the dish everyone asks for', b: c => `${c.title} is ready and waiting for its first recipe.\n\nYou don’t have to type it. Take a photo of the handwritten card, or tell it in your own words.` },
+  milestone: { when: 'The 10th, 25th, 50th or 100th recipe was added this week', s: c => `${mark(c)} recipes in ${c.title}!`, b: c => `You’ve already collected ${pl(c.recipes, 'recipe')}. Keep it up!\n\nYour book closes in ${pl(c.days_left, 'day')}. After that it’s ready to be finished for printing.` },
+  invite_family: { when: 'Has recipes, but nobody else has joined after 3 days', s: () => 'Who else knows the family recipes?', b: c => `${c.title} has ${so(c)}, all from you.\n\nInvite one person today, the one everybody rings to ask how it’s made.` },
+  three_weeks: { when: 'The collecting date is 8 to 21 days away', s: c => `${pl(c.days_left, 'day')} until your book closes`, b: c => `${c.title} has ${so(c)} from ${pl(c.cooks, 'cook')}. You have ${pl(c.days_left, 'day')} left to add more.\n\nA good moment to remind the family.` },
+  quiet: { when: 'Nothing new for 2 weeks or more', s: c => `${c.title} misses you`, b: c => `Your cookbook has ${so(c)}. Nothing new has come in for a while.\n\nWhat did you cook this weekend? Add that one.` }
+};
+const letter = (k, c) => `<div class="mail"><b>${esc(MAIL[k].s(c))}</b>Hi ${esc(c.owner_name)},\n\n${esc(MAIL[k].b(c))}</div>`;
+
+// ---------- charts ----------
+const day = s => new Date(s + 'T12:00').toLocaleDateString('en-IE', { day: 'numeric', month: 'short' });
+const charts = [];
+function chart(id, key, what, dark) {
+  const el = $(id); el.innerHTML = '<svg role="img"></svg><div class="tip" hidden></div>'; const svg = el.firstChild, tip = el.lastChild;
+  const draw = () => {
+    const w = svg.clientWidth, h = 190, W = D.overview.weeks, top = 22, base = h - 24, max = Math.max(1, ...W.map(x => x[key])), s = w / W.length, bw = Math.min(24, s - 4), ink = dark ? '#DBC9DE' : '#6C566D';
+    if (!w || !D) return;
+    svg.setAttribute('aria-label', what + ', last 12 weeks: ' + W.map(x => x[key]).join(', '));
+    svg.innerHTML = `<line x1="0" x2="${w}" y1="${base}" y2="${base}" stroke="${dark ? '#7D6284' : '#E5DAD2'}"/>` + W.map((x, i) => {
+      const v = x[key], bh = v / max * (base - top), X = i * s + (s - bw) / 2, last = i === W.length - 1, r = Math.min(4, bh);
+      return (v ? `<path d="M${X} ${base}v${-(bh - r)}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}v${bh - r}z" fill="${dark ? '#FF753D' : '#7A4A9E'}" ${last ? 'opacity=".55"' : ''}/>` : '')
+        + (v === max || last ? `<text x="${X + bw / 2}" y="${base - bh - 6}" text-anchor="middle" fill="${dark ? '#fff' : '#35173E'}" font-weight="700">${num(v)}</text>` : '')
+        + (i === 0 || i === 5 || last ? `<text x="${i ? last ? w : X + bw / 2 : 0}" y="${h - 6}" text-anchor="${i ? last ? 'end' : 'middle' : 'start'}" fill="${ink}">${last ? 'this week' : day(x.week)}</text>` : '')
+        + `<rect data-i="${i}" x="${i * s}" y="0" width="${s}" height="${h}" fill="transparent"/>`;
+    }).join('');
+  };
+  svg.onpointermove = svg.onpointerdown = e => { const i = e.target.dataset?.i; if (i == null) return; const x = D.overview.weeks[i]; tip.textContent = `Week of ${day(x.week)}: ${num(x[key])}`; tip.hidden = false;
+    tip.style.top = '-14px'; tip.style.left = Math.max(0, Math.min(el.clientWidth - tip.offsetWidth, (+i + .5) * el.clientWidth / 12 - tip.offsetWidth / 2)) + 'px' };
+  svg.onpointerleave = () => tip.hidden = true;
+  charts.push(draw); draw();
+}
+const ro = new ResizeObserver(() => charts.forEach(f => f())); ro.observe(document.querySelector('main'));
+
+// ---------- drawing ----------
+function draw() {
+  const o = D.overview, t = o.totals, h = o.health, s = o.service, d = o.together.now - o.together.before;
+  $('n1').textContent = num(o.together.now); $('n2').textContent = d ? `${Math.abs(d)} ${d > 0 ? 'more' : 'fewer'} than the 7 days before` : 'The same as the 7 days before';
+  charts.length = 0; chart('c1', 'together', 'Families cooking together', true); chart('c2', 'recipes', 'Recipes added'); chart('c3', 'clans', 'New clans');
+  const need = [[s.team_reports, 'reports', '', 'waiting for an answer from us', 'report'], [h.at_risk, 'clans', 'at_risk', 'closing within 3 weeks with fewer than 10 recipes', 'clan'], [h.stuck, 'clans', 'stuck', 'started, but still without a recipe', 'clan'], [h.alone, 'clans', 'alone', 'where nobody else has joined', 'clan'], [h.quiet, 'clans', 'quiet', 'with nothing new for 2 weeks', 'clan'], [s.billing_failed, '', '', 'not applied to a clan', 'payment event']].filter(x => x[0]);
+  $('need').innerHTML = need.map(x => `<button data-go="${x[1]}" data-f="${x[2]}"><b>${num(x[0])}</b><span>${x[4]}${x[0] === 1 ? '' : 's'} ${x[3]}</span>${x[1] ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>' : ''}</button>`).join('') || '<p>Nothing right now.</p>';
+  $('kp').innerHTML = [[t.people, 'people', `${num(t.people_7)} new in 7 days, ${num(t.people_no_clan)} without a clan`], [t.clans, 'clans', `${num(t.clans_7)} new in 7 days`], [t.recipes, 'recipes', `${num(t.recipes_7)} new in 7 days`], [+t.memories + +t.recordings, 'memories and recordings', `plus ${num(t.photos)} photos`]].map(k => `<div><b>${num(k[0])}</b>${k[1]}<p class="sub">${k[2]}</p></div>`).join('');
+  const F = { created: 'Started a clan', first_recipe: 'Added a first recipe', joined: 'A relative joined', two_cooks: 'Two people added something', ten: 'Reached 10 recipes', finished: 'Finished the book', copies: 'Asked for printed copies' }, all = o.funnel[0].n;
+  $('fun').innerHTML = o.funnel.map(x => { const p = all ? Math.round(x.n / all * 100) : 0; return `<div class="r"><span>${F[x.key]}</span><span><b>${p}%</b> <span class="sub">${num(x.n)}</span></span><i><u style="width:${p}%"></u></i></div>` }).join('');
+  const mix = p => `color-mix(in srgb,#5B2E78 ${Math.round(p * 100)}%,#F1EBFF)`;
+  $('ret').innerHTML = o.cohorts.length ? `<table class="ret"><tr><th>Started</th><th>Clans</th>${[...Array(8)].map((_, i) => `<th style="text-align:center;padding-inline:2px">wk ${i + 1}</th>`).join('')}</tr>${o.cohorts.map(c => `<tr><th>${new Date(c.month + 'T12:00').toLocaleDateString('en-IE', { month: 'short', year: '2-digit' })}</th><td>${c.size}</td>${c.weeks.slice(0, 8).map(k => { if (!k.eligible) return '<td></td>'; const p = k.active / k.eligible; return `<td title="${k.active} of ${k.eligible} clans" style="background:${mix(p)};color:${p > .5 ? '#fff' : '#35173E'}">${Math.round(p * 100)}%</td>` }).join('')}</tr>`).join('')}</table>` : '<p>No clans yet.</p>';
+  const mb = b => b > 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.round(b / 1e6) + ' MB', meter = (name, v, max, txt) => `<div><b>${name}</b><div class="m"><u style="width:${Math.min(100, v / max * 100)}%"></u></div><p class="sub">${txt}</p></div>`;
+  $('svc').innerHTML = meter('Photos and recordings', s.file_bytes, 1e9, `${mb(s.file_bytes)} of the 1 GB in Supabase’s free plan`) + meter('Database', s.db_bytes, 5e8, `${mb(s.db_bytes)} of the 500 MB in the free plan`) + meter('Paying clans', s.paid_clans, 3, s.paid_clans >= 3 ? `${s.paid_clans}. Time to move Supabase to Pro, for backups` : `${s.paid_clans} of 3. At 3, move Supabase to Pro for backups`) + `<div><b>Printed copies asked for</b><p style="font:700 28px Georgia,Gelasio,serif">${num(t.copies)}</p></div>`;
+  $('tbl').innerHTML = `<table><tr>${['Week of', 'New people', 'New clans', 'Recipes', 'Clans adding', 'Cooking together'].map(x => `<th>${x}</th>`).join('')}</tr>${[...o.weeks].reverse().map(w => `<tr><td>${day(w.week)}</td><td>${w.people}</td><td>${w.clans}</td><td>${w.recipes}</td><td>${w.active}</td><td>${w.together}</td></tr>`).join('')}</table>`;
+  $('asof').textContent = 'Counted ' + new Date(o.generated_at).toLocaleString('en-IE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '.';
+  $('ourst').textContent = o.ours_hidden ? `Include our own clans (${o.ours_hidden} left out)` : 'Include our own clans';
+  $('ours').closest('label').hidden = !!demo;
+  $('rc').hidden = !s.team_reports; $('rc').textContent = s.team_reports;
+  filters(); list(); emails(); reports(); show(tab);
+}
+function filters() { const n = k => D.clans.filter(c => c.health === k).length;
+  $('fl').innerHTML = `<button data-f="all" aria-pressed="${flt === 'all'}">All ${D.clans.length}</button>` + order.filter(k => n(k) || flt === k).map(k => `<button data-f="${k}" aria-pressed="${flt === k}">${HEALTH[k][0]} ${n(k)}</button>`).join('') }
+function list() {
+  const q = $('q').value.trim().toLowerCase(), t = x => x ? Date.parse(x) : 0;
+  const by = { help: (a, b) => order.indexOf(a.health) - order.indexOf(b.health) || a.days_left - b.days_left, new: (a, b) => t(b.created_at) - t(a.created_at), last: (a, b) => t(b.last_added) - t(a.last_added), due: (a, b) => (a.status !== 'collecting' || a.days_left <= 0) - (b.status !== 'collecting' || b.days_left <= 0) || a.days_left - b.days_left, rec: (a, b) => b.recipes - a.recipes }[$('sort').value];
+  const L = D.clans.filter(c => (flt === 'all' || c.health === flt) && (c.title + ' ' + c.owner_name).toLowerCase().includes(q)).sort(by);
+  $('list').innerHTML = L.slice(0, 200).map(c => `<details class="cl"><summary><span class="hd"><h3>${esc(c.title)}</h3><span class="tag ${HEALTH[c.health][1]}">${HEALTH[c.health][0]}</span></span><span>${pl(c.recipes, 'recipe')}, ${pl(c.members, 'person', 'people')}, ${due(c)}</span><span class="sub">${esc(c.owner_name)}, ${ago(c.last_added)}</span></summary>
+  <div class="more"><dl>${[['Started', new Date(c.created_at).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' })], ['Adding', c.cooks + ' of ' + Math.max(c.cooks, c.members)], ['Memories', c.memories], ['Recordings', c.recordings], ['Photos', c.photos], ['Copies wanted', c.copies], ['Plan', { comp: 'Free test', trial: 'Trial', small: 'Small', medium: 'Family', large: 'Whole Clan', season: 'Book season' }[c.plan] || c.plan]].map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>
+  ${c.nudge ? `<div><p class="sub" style="margin-bottom:6px">Reminder that would fit today (not sent)</p>${letter(c.nudge, c)}</div>` : ''}<p><button class="b2" data-mail="${esc(c.id)}">Show owner’s email</button></p></div></details>`).join('') + (L.length > 200 ? `<p class="sub">Showing 200 of ${num(L.length)}. Search to narrow it down.</p>` : '') || '<p>No clans here.</p>';
+}
+function emails() {
+  $('seq').innerHTML = Object.keys(MAIL).map(k => { const C = D.clans.filter(c => c.nudge === k), x = C[0] || { title: 'The Example Clan', owner_name: 'Anna', recipes: k === 'first_recipe' ? 0 : 12, cooks: 3, days_left: k === 'last_week' ? 5 : 20 };
+    return `<details class="cl"><summary><span class="hd"><h3>${esc(MAIL[k].s(x))}</h3><span class="tag ${C.length ? 'warn' : ''}">${C.length} today</span></span><span class="sub">${MAIL[k].when}</span></summary><div class="more">${letter(k, x)}<p class="sub">${C.length ? 'Would go to: ' + C.map(c => esc(c.title)).join(', ') : 'Example. No clan fits this today.'}</p></div></details>` }).join('');
+}
+function reports() {
+  $('rep').innerHTML = D.reports.map(r => `<div class="card"><div class="hd"><h3>${esc(r.clan)}</h3><span class="tag ${r.status === 'open' ? 'bad' : ''}">${{ open: 'Open', resolved: 'Solved', dismissed: 'No action' }[r.status]}</span></div><p class="sub">About a ${esc(r.about)}, ${new Date(r.created_at).toLocaleDateString('en-IE', { day: 'numeric', month: 'long' })}</p><p style="margin-block:10px;white-space:pre-line">${esc(r.reason)}</p>${r.status === 'open' ? `<button class="b2" data-r="${esc(r.id)}" data-s="resolved">Mark as solved</button> <button class="b2" data-r="${esc(r.id)}" data-s="dismissed">No action needed</button>` : `<button class="b2" data-r="${esc(r.id)}" data-s="open">Reopen</button>`}</div>`).join('') || '<p>No reports.</p>';
+}
+function show(t) { tab = t; document.querySelectorAll('.v').forEach(v => v.hidden = v.id !== t); document.querySelectorAll('#tabs [data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); if (t === 'overview') charts.forEach(f => f()) }
+$('tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { show(b.dataset.t); scrollTo(0, 0) } };
+$('need').onclick = e => { const b = e.target.closest('[data-go]'); if (!b?.dataset.go) return; if (b.dataset.f) { flt = b.dataset.f; $('q').value = ''; filters(); list() } show(b.dataset.go); scrollTo(0, 0) };
+$('fl').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { flt = b.dataset.f; filters(); list() } };
+$('q').oninput = $('sort').onchange = list;
+$('list').onclick = async e => { const b = e.target.closest('[data-mail]'); if (!b) return; b.disabled = true;
+  try { const m = demo ? D.clans.find(c => c.id === b.dataset.mail).owner_name.toLowerCase() + '@example.com' : await rpc('staff_owner_contact', { p_book: b.dataset.mail }); b.parentNode.innerHTML = `<a href="mailto:${esc(encodeURIComponent(m).replace('%40', '@'))}" style="color:inherit;font-weight:700">${esc(m)}</a>` }
+  catch (x) { if (/SIGN_IN/.test(x.message)) askSignIn('Please sign in again.'); else { b.disabled = false; b.textContent = 'Didn’t work. Try again' } } };
+$('rep').onclick = async e => { const b = e.target.closest('[data-r]'); if (!b) return; b.disabled = true; const r = D.reports.find(x => x.id === b.dataset.r), was = r.status;
+  try { if (!demo && !await rpc('staff_close_report', { p_report: r.id, p_status: b.dataset.s })) throw Error('gone'); r.status = b.dataset.s; D.overview.service.team_reports += (r.status === 'open') - (was === 'open'); draw() }
+  catch (x) { if (/SIGN_IN/.test(x.message)) askSignIn('Please sign in again.'); else { b.disabled = false; b.textContent = 'Didn’t work. Try again' } } };
+if (demo || ses) load(); else askSignIn();
+}
+</script>
+</body>
+</html>
