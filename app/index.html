@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <!-- spoonclan.app/404.html sends deep links here as /app/#/join/<code>; put the real path back before the app starts. -->
+    <script>
+      if (location.hash.indexOf('#/') === 0) history.replaceState(null, '', '/app' + location.hash.slice(1));
+    </script>
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Spoon Clan</title>
+    <meta name="theme-color" content="#FFF9EE" />
+    <!-- Icon when someone adds the web version to an iPhone Home Screen. The path is where the web version lives (spoonclan.app/app). -->
+    <link rel="apple-touch-icon" href="/app/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Spoon Clan" />
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+        background: #fff9ee;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/app/favicon.ico"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-bb21d83bfcba176144b133f9db5631d8.js" defer></script><script src="/app/_expo/static/js/web/__common-1a4fcf40d7df0c82c7e98bb27acb8a58.js" defer></script><script src="/app/_expo/static/js/web/entry-52d7e84e0b3fd2eb53b222b7fad1349f.js" defer></script>
+</body>
+</html>
